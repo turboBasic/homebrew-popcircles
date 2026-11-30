@@ -1,0 +1,41 @@
+name: Homebrew formula
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
+        with:
+          core: false
+          cask: false
+
+      - name: Tap the candidate formula
+        run: |
+          brew tap turboBasic/popcircles
+          tap="$(brew --repo turboBasic/popcircles)"
+          mkdir -p "$tap/Formula"
+          cp Formula/popcircles.rb "$tap/Formula/popcircles.rb"
+          chmod 644 "$tap/Formula/popcircles.rb"
+          brew trust --formula turboBasic/popcircles/popcircles
+
+      - name: Audit, install, and test
+        run: |
+          brew audit --formula turboBasic/popcircles/popcircles
+          brew install --formula --force turboBasic/popcircles/popcircles
+          brew test --verbose --force turboBasic/popcircles/popcircles
