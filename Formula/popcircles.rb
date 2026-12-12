@@ -5,15 +5,15 @@ class Popcircles < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/turboBasic/PopCircles/releases/download/v0.4.1/popcircles-aarch64-apple-darwin.tar.gz"
-      sha256 "d2aa93aa40f180c7d91a15fd102989d669e19dafb9ee0f5b4ac30d403feb1c28"
+      url "https://github.com/turboBasic/PopCircles/releases/download/v0.4.2/popcircles-aarch64-apple-darwin.tar.gz"
+      sha256 "f354feddb5906d82ea9e155f550e571e04b3a4c326e9b5288df1d307cd556bc1"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/turboBasic/PopCircles/releases/download/v0.4.1/popcircles-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "135e78604c6de6cf540b30d9acf6c73cb51cc5ce5a38a9634d9915673aca2da9"
+      url "https://github.com/turboBasic/PopCircles/releases/download/v0.4.2/popcircles-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "af0218f1a22b141a84b1ddcab1071bbfca32091df0765410ff6c4c177768a977"
     end
   end
 
