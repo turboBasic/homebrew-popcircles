@@ -5,17 +5,17 @@ class Popcircles < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/turboBasic/PopCircles/releases/download/v0.4.7/" \
+      url "https://github.com/turboBasic/PopCircles/releases/download/v0.4.8/" \
           "popcircles-candidate-aarch64-apple-darwin.tar.gz"
-      sha256 "2e10a3835d37772b0b6a90b7424c4f364b1634af30dc3791824d8e69e3faabe1"
+      sha256 "0d1268ab60b8b632df01536ade36658f78897ba1ff9065cf5760982d0374aac8"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/turboBasic/PopCircles/releases/download/v0.4.7/" \
+      url "https://github.com/turboBasic/PopCircles/releases/download/v0.4.8/" \
           "popcircles-candidate-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "6bd5c584d64ed127ca41c02824f76addd16897ef8ecee579acecb8af32b13afd"
+      sha256 "991a253a64f86d00469f4698bcd725bba4f29259ddaea87ef10cb572120063ff"
     end
   end
 
